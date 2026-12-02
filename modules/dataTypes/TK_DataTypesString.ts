@@ -1,7 +1,9 @@
 interface ToolKid_file { dataTypes: TK_DataTypes_file }
 interface TK_DataTypes_file { string: TK_DataTypesString_file }
 interface TK_DataTypesString_file {
-    decodeJSON(JSON: string): any | Error,
+    decodeJSON(
+        JSON: string
+    ): any | CustomError,
     /**
      * same interface as JSON.stringify
      * @param value to be converted
