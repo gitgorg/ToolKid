@@ -161,15 +161,21 @@ type TKTestResultGroup = {
             time: Date.now(),
         };
         if (typeof config !== "object" || config === null) {
-            return testFinish(config, fillErrorResult(testResult,
-                ["TK_DebugTest_test - config has to be an object but is:", config],
-                resultGroup.failureHandler
-            ), resultGroup, {});
+            return testFinish(
+                config, fillErrorResult(
+                    testResult,
+                    ["TK_DebugTest_test - config has to be an object but is:", config],
+                    resultGroup.failureHandler
+                ), resultGroup, {});
         } else if (!isValidSubject(config.subject)) {
-            return testFinish(config, fillErrorResult(testResult,
-                ["TK_DebugTest_test - config.subject has to be a named function or a string but is:", config.subject],
-                resultGroup.failureHandler
-            ), resultGroup, {});
+            return testFinish(
+                config, fillErrorResult(
+                    testResult,
+                    ["TK_DebugTest_test - config.subject has to be a named function or a string but is:", config.subject],
+                    resultGroup.failureHandler,
+                    6
+                ), resultGroup, {}
+            );
         }
 
         return testExecute(config, testResult, resultGroup);
