@@ -23,7 +23,17 @@ interface TK_DataTypesChecks_file {
     isInteger(value: any): boolean,
     isMap(value: any): boolean,
     isNumber(value: any): boolean,
-    isObject(value: any): boolean,
+
+    isObject(
+        value: any[] | Map<any,any>
+    ): false
+    isObject(
+        value: Dictionary
+    ): true
+    isObject(
+        value?: any
+    ): false,
+
     isPromise(value: any): boolean,
     isString(value: any): boolean
 }
@@ -145,7 +155,7 @@ type DataTypeParsers = {
         return typeof value === "object"
             && value !== null
             && !(value instanceof Array)
-            && !(value instanceof Map);
+            && !(value instanceof Map) as any;
     };
 
     publicExports.isPromise = function TK_DataTypesChecks_isPromise(value) {
