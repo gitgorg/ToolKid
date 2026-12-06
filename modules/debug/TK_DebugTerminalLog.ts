@@ -27,10 +27,6 @@ interface TK_DebugTerminalLog_file {
     logWarning(
         ...inputs: any[]
     ): void,
-    logError(inputs: {
-        error: Error,
-        logStack: false,
-    }): void,
     logError(
         ...inputs: any[]
     ): void,
@@ -210,19 +206,6 @@ type TerminalColor = "blue" | "cyan" | "green" | "grey" | "magenta" | "orange" |
     };
 
     publicExports.logError = function TK_DebugTerminalLog_logError(...inputs) {
-        if (
-            inputs.length === 1
-        ) {
-            const data = inputs[0];
-            if (
-                typeof data === "object"
-                && data.error instanceof Error
-                && data.logStack === false
-            ) {
-                return logErrorObject(data.error);
-            }
-        }
-
         console.error(
             ...publicExports.colorStrings({
                 colorName: <"red">typeColors.error,

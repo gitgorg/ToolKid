@@ -148,10 +148,6 @@
             console.error = errorReplacement;
             logError("string first", 1);
             logError(2, "number first");
-            logError({
-                error: new Error("error"),
-                logStack: false,
-            });
             console.error = errorOriginal;
             assert({
                 "errors": {
@@ -161,10 +157,6 @@
                         [
                             colors.red + ">>" + colors.white,
                             2, colors.red + "number first" + colors.white
-                        ],
-                        [
-                            colors.red + ">>  error" + colors.white,
-                            {}
                         ],
                     ],
                     toleranceDepth: 3
