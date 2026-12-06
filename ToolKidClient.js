@@ -3389,14 +3389,6 @@ fileCollection.set("TK_DebugPerformance.js", module.exports);
         return error;
     };
     publicExports.logError = function TK_DebugTerminalLog_logError(...inputs) {
-        if (inputs.length === 1) {
-            const data = inputs[0];
-            if (typeof data === "object"
-                && data.error instanceof Error
-                && data.logStack === false) {
-                return logErrorObject(data.error);
-            }
-        }
         console.error(...publicExports.colorStrings({
             colorName: typeColors.error,
             prefix: getPrefix(inputs[0]),
@@ -3410,7 +3402,7 @@ fileCollection.set("TK_DebugPerformance.js", module.exports);
         console.error(...publicExports.colorStrings({
             colorName: typeColors.error,
             prefix: getPrefix(""),
-            values: [error.message, data]
+            values: [error.message, data],
         }));
     };
     const logWithLevel = function TK_DebugTerminalLog_logWithLevel(type, ...inputs) {
