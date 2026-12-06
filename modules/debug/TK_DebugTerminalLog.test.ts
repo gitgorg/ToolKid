@@ -1,7 +1,7 @@
 (function TK_DebugTerminal_test() {
     const Debug = ToolKid.debug;
     const Terminal = Debug.terminal;
-    const { disableLogs, getColorCode } = Terminal;
+    const { colorStrings, disableLogs, getColorCode, logCustomError, logError } = Terminal;
     const { assert, test } = Debug.test;
 
 
@@ -23,11 +23,11 @@
     });
 
     test({
-        subject: Terminal.colorStrings,
+        subject: colorStrings,
         execute: function basic() {
             assert({
                 "mixed values": {
-                    value: Terminal.colorStrings({
+                    value: colorStrings({
                         colorName: "orange", prefix: "text", values: [10, null, "text2"]
                     }),
                     shouldBe: [
@@ -38,7 +38,7 @@
                     ]
                 },
                 "combined strings": {
-                    value: Terminal.colorStrings({
+                    value: colorStrings({
                         colorName: "red", values: ["A", "B", "C", {}, "D", "E"]
                     }),
                     shouldBe: [
@@ -71,6 +71,34 @@
     const errorOriginal = console.error;
     const errors = <any[][]>[];
     const errorReplacement = registerMessage.bind(null, errors);
+
+    test({
+        subject: logCustomError,
+        execute: function basicCustomError() {
+            const wantedError = ToolKid.dataTypes.error.createCustomError("custom1", 1, 1);
+            console.error = errorReplacement;
+            const error = logCustomError("custom1", 1);
+            console.error = errorOriginal;
+            assert({
+                "CONFIG": {
+                    toleranceDepth: 3
+                },
+                "returned error": [error, wantedError],
+                "logged error": {
+                    value: errors,
+                    shouldBe: [
+                        [colors.red + ">>  " + wantedError.message + colors.white, {
+                            origin: wantedError.origin,
+                            details: wantedError.details
+                        }],
+                    ],
+                }
+            });
+        },
+        callback: function () {
+            errors.length = 0;
+        }
+    })
 
     test({
         subject: disableLogs,
@@ -115,12 +143,12 @@
     });
 
     test({
-        subject: Terminal.logError,
-        execute: function logError() {
+        subject: logError,
+        execute: function basic() {
             console.error = errorReplacement;
-            Terminal.logError("string first", 1);
-            Terminal.logError(2, "number first");
-            Terminal.logError({
+            logError("string first", 1);
+            logError(2, "number first");
+            logError({
                 error: new Error("error"),
                 logStack: false,
             });

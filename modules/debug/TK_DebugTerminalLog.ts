@@ -20,6 +20,7 @@ interface TK_DebugTerminalLog_file {
     logBasic(
         ...inputs: any[]
     ): void,
+    logCustomError: LibraryCore_file["createCustomError"],
     logImportant(
         ...inputs: any[]
     ): void,
@@ -40,6 +41,10 @@ type TerminalColor = "blue" | "cyan" | "green" | "grey" | "magenta" | "orange" |
 
 
 (function TK_DebugTerminalLog_init() {
+    let createCustomError: LibraryCore_file["createCustomError"] | undefined;
+
+
+
     const isClient = typeof document === "object";
 
     const publicExports = module.exports = <TK_DebugTerminalLog_file>{};
@@ -184,6 +189,26 @@ type TerminalColor = "blue" | "cyan" | "green" | "grey" | "magenta" | "orange" |
             ? ">>  " : ">>";
     };
 
+    publicExports.logCustomError = function TK_DebugTerminalLog_logCustomError(
+        message, details, offset
+    ) {
+        if (createCustomError === undefined) {
+            const error = <CustomError>new Error(<string>message);
+            error.details = details;
+            publicExports.logError(error);
+            return error;
+        }
+
+        if (offset === undefined) {
+            offset = 2;
+        } else if (typeof offset === "number") {
+            offset += 2;
+        }
+        const error = createCustomError(message, details, offset);
+        logErrorObject(error);
+        return error;
+    };
+
     publicExports.logError = function TK_DebugTerminalLog_logError(...inputs) {
         if (
             inputs.length === 1
@@ -194,7 +219,7 @@ type TerminalColor = "blue" | "cyan" | "green" | "grey" | "magenta" | "orange" |
                 && data.error instanceof Error
                 && data.logStack === false
             ) {
-                return logErrorObject(data);
+                return logErrorObject(data.error);
             }
         }
 
@@ -207,15 +232,15 @@ type TerminalColor = "blue" | "cyan" | "green" | "grey" | "magenta" | "orange" |
         );
     };
 
-    const logErrorObject = function TK_DebugTerminalLog_logErrorObject(inputs: Dictionary) {
-        const data = <Dictionary>Object.assign({}, inputs.error);
+    const logErrorObject = function TK_DebugTerminalLog_logErrorObject(error: CustomError) {
+        const data = <Dictionary>Object.assign({}, error);
         delete data.message;
         delete data.ERROR;
         console.error(
             ...publicExports.colorStrings({
                 colorName: <"red">typeColors.error,
                 prefix: getPrefix(""),
-                values: [inputs.error.message, data]
+                values: [error.message, data],
             })
         );
     };
@@ -271,6 +296,7 @@ type TerminalColor = "blue" | "cyan" | "green" | "grey" | "magenta" | "orange" |
 
     Object.freeze(publicExports);
     if (typeof ToolKid !== "undefined") {
+        ({ createCustomError } = ToolKid.getCoreModule("core"));
         ToolKid.register({ section: "debug", subSection: "terminal", entries: publicExports });
     }
 })();

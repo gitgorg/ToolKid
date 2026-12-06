@@ -3387,6 +3387,7 @@ fileCollection.set("TK_DebugPerformance.js", module.exports);
 
 "use strict";
 (function TK_DebugTerminalLog_init() {
+    let createCustomError;
     const isClient = typeof document === "object";
     const publicExports = module.exports = {};
     const colorSignals = {
@@ -3516,13 +3517,30 @@ fileCollection.set("TK_DebugPerformance.js", module.exports);
         return (typeof firstValue === "string")
             ? ">>  " : ">>";
     };
+    publicExports.logCustomError = function TK_DebugTerminalLog_logCustomError(message, details, offset) {
+        if (createCustomError === undefined) {
+            const error = new Error(message);
+            error.details = details;
+            publicExports.logError(error);
+            return error;
+        }
+        if (offset === undefined) {
+            offset = 2;
+        }
+        else if (typeof offset === "number") {
+            offset += 2;
+        }
+        const error = createCustomError(message, details, offset);
+        logErrorObject(error);
+        return error;
+    };
     publicExports.logError = function TK_DebugTerminalLog_logError(...inputs) {
         if (inputs.length === 1) {
             const data = inputs[0];
             if (typeof data === "object"
                 && data.error instanceof Error
                 && data.logStack === false) {
-                return logErrorObject(data);
+                return logErrorObject(data.error);
             }
         }
         console.error(...publicExports.colorStrings({
@@ -3531,14 +3549,14 @@ fileCollection.set("TK_DebugPerformance.js", module.exports);
             values: inputs
         }));
     };
-    const logErrorObject = function TK_DebugTerminalLog_logErrorObject(inputs) {
-        const data = Object.assign({}, inputs.error);
+    const logErrorObject = function TK_DebugTerminalLog_logErrorObject(error) {
+        const data = Object.assign({}, error);
         delete data.message;
         delete data.ERROR;
         console.error(...publicExports.colorStrings({
             colorName: typeColors.error,
             prefix: getPrefix(""),
-            values: [inputs.error.message, data]
+            values: [error.message, data]
         }));
     };
     const logWithLevel = function TK_DebugTerminalLog_logWithLevel(type, ...inputs) {
@@ -3573,6 +3591,7 @@ fileCollection.set("TK_DebugPerformance.js", module.exports);
     }
     Object.freeze(publicExports);
     if (typeof ToolKid !== "undefined") {
+        ({ createCustomError } = ToolKid.getCoreModule("core"));
         ToolKid.register({ section: "debug", subSection: "terminal", entries: publicExports });
     }
 })();
