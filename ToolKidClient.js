@@ -3641,6 +3641,7 @@ fileCollection.set("TK_DOMAnimations.js", module.exports);
                     execute(path);
                 }
             });
+            return; // tsc...
         };
     }
     ;
