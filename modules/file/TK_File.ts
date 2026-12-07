@@ -78,6 +78,7 @@ interface TK_file_file {
                     execute(path);
                 }
             });
+            return; // tsc...
         }
     };
 
