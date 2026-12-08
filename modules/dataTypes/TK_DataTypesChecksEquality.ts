@@ -26,12 +26,12 @@ type EqualityDifference = {
 
     publicExports.areEqual = function TK_DataTypesChecksEquality_areEqual(inputs) {
         if (arguments.length === 2) {
-            return assertEqualityLoose(
+            return areEqualLoose(
                 [], arguments[0], arguments[1],
                 1, false
             );
         } else {
-            return assertEqualityLoose(
+            return areEqualLoose(
                 [], inputs.value, inputs.shouldBe,
                 (typeof inputs.toleranceDepth === "number") ? inputs.toleranceDepth : 1,
                 inputs.allowAdditions === true
@@ -166,7 +166,7 @@ type EqualityDifference = {
             return [{ path, type: "different", value, shouldBe }];
         },
     });
-    const assertEqualityLoose = function TK_DataTypesChecksEquality_assertEqualityLoosepath(
+    const areEqualLoose = function TK_DataTypesChecksEquality_areEqualLoosepath(
         path: any[], value: any, shouldBe: any,
         toleranceDepth: number, allowAdditions: boolean
     ): true | EqualityDifference[] {
@@ -187,7 +187,7 @@ type EqualityDifference = {
         let returned: true | EqualityDifference[];
         getKeys(shouldBe).forEach(function (key) {
             additionalKeys.delete(key);
-            returned = assertEqualityLoose(
+            returned = areEqualLoose(
                 path.concat(key), reader(value, key), reader(shouldBe, key),
                 toleranceDepth, allowAdditions
             );

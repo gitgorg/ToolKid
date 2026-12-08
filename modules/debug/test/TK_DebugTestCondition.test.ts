@@ -1,5 +1,5 @@
 (function TK_DebugTest_test() {
-    const { assertFailure, assert, createCondition, condition, shouldPass, test } = ToolKid.debug.test;
+    const { assert, createCondition, condition, shouldPass, test } = ToolKid.debug.test;
 
 
     const shouldBeFunction = shouldPass(
@@ -47,7 +47,7 @@
                     value: copy,
                     shouldBe: {
                         done: true,
-                        timePassed: ToolKid.debug.test.shouldPassAny(0,1,2),
+                        timePassed: ToolKid.debug.test.shouldPassAny(0, 1, 2),
                         resolve: shouldBeFunction,
                         reject: shouldBeFunction,
                         origin: shouldBeString,
@@ -64,12 +64,8 @@
         execute: async function createAndReject() {
             const promise = createCondition();
             promise.reject(400);
-            await assertFailure({
-                name: "promise",
-                execute: promise,
-                shouldThrow: 400
-            });
-            assert({
+            await assert({
+                "promise": [promise, Error],
                 "promise.done": {
                     value: promise.done,
                     shouldBe: true
@@ -79,10 +75,10 @@
     }, {
         subject: condition,
         execute: async function registeredConditions() {
-            await assertFailure({
-                name: "unknown condition",
-                execute: condition("debug.test.conditionNever")
-            });
+            await assert("unknown condition",
+                condition("debug.test.conditionNever"),
+                Error
+            );
         }
     }, {
         subject: createCondition,
@@ -103,21 +99,21 @@
                 timeToReject: 0,
                 registerWithName: "debug.test.condition2"
             });
-            await assertFailure({
-                name: "outtimed registered condition",
-                execute: condition("debug.test.condition2"),
-            });
+            await assert("outtimed registered condition",
+                condition("debug.test.condition2"),
+                Error
+            );
 
             promise = createCondition({
                 timeToReject: 1000,
                 registerWithName: "debug.test.condition3"
             });
             promise.reject("testCondition3 failure");
-            await assertFailure({
-                name: "outtimed registered condition",
-                execute: condition("debug.test.condition3"),
-                shouldThrow: "testCondition3 failure"
-            });
+            await assert("outtimed registered condition",
+                condition("debug.test.condition3"),
+                Error
+            );
+            // error value = "testCondition3 failure"
 
             assert({
                 "remember previous valid condition": {

@@ -1781,10 +1781,10 @@ fileCollection.set("TK_DataTypesChecks.js", module.exports);
     const publicExports = module.exports = {};
     publicExports.areEqual = function TK_DataTypesChecksEquality_areEqual(inputs) {
         if (arguments.length === 2) {
-            return assertEqualityLoose([], arguments[0], arguments[1], 1, false);
+            return areEqualLoose([], arguments[0], arguments[1], 1, false);
         }
         else {
-            return assertEqualityLoose([], inputs.value, inputs.shouldBe, (typeof inputs.toleranceDepth === "number") ? inputs.toleranceDepth : 1, inputs.allowAdditions === true);
+            return areEqualLoose([], inputs.value, inputs.shouldBe, (typeof inputs.toleranceDepth === "number") ? inputs.toleranceDepth : 1, inputs.allowAdditions === true);
         }
     };
     const differentiators = {
@@ -1907,7 +1907,7 @@ fileCollection.set("TK_DataTypesChecks.js", module.exports);
             return [{ path, type: "different", value, shouldBe }];
         },
     });
-    const assertEqualityLoose = function TK_DataTypesChecksEquality_assertEqualityLoosepath(path, value, shouldBe, toleranceDepth, allowAdditions) {
+    const areEqualLoose = function TK_DataTypesChecksEquality_areEqualLoosepath(path, value, shouldBe, toleranceDepth, allowAdditions) {
         if (value === shouldBe) {
             return true;
         }
@@ -1919,7 +1919,7 @@ fileCollection.set("TK_DataTypesChecks.js", module.exports);
         let returned;
         getKeys(shouldBe).forEach(function (key) {
             additionalKeys.delete(key);
-            returned = assertEqualityLoose(path.concat(key), reader(value, key), reader(shouldBe, key), toleranceDepth, allowAdditions);
+            returned = areEqualLoose(path.concat(key), reader(value, key), reader(shouldBe, key), toleranceDepth, allowAdditions);
             if (returned !== true) {
                 differences.push(...returned);
             }
@@ -2276,7 +2276,7 @@ fileCollection.set("TK_DataTypesString.js", module.exports);
         try {
             const promise = config.execute(scope);
             if (promise instanceof Promise) {
-                return createPromisedResult(config, testResult, resultGroup, scope, promise, testPromiseSuccess);
+                return createPromisedResult(config, testResult, resultGroup, scope, promise);
             }
         }
         catch (error) {
@@ -2284,7 +2284,7 @@ fileCollection.set("TK_DataTypesString.js", module.exports);
         }
         return testFinish(config, testResult, resultGroup, scope);
     };
-    const createPromisedResult = function (config, testResult, resultGroup, scope, promise, resolver) {
+    const createPromisedResult = function (config, testResult, resultGroup, scope, promise) {
         testResult.origin = ToolKid.debug.callstack.readFrames({ position: 7 })[0];
         const promiseInternals = {
             testResult,
@@ -2296,7 +2296,7 @@ fileCollection.set("TK_DataTypesString.js", module.exports);
         });
         resultPromise.subject = config.subject;
         resultPromise.execution = config.execute;
-        promise.then(resolver.bind(null, promiseInternals), testPromiseFailure.bind(null, promiseInternals));
+        promise.then(testPromiseSuccess.bind(null, promiseInternals), testPromiseFailure.bind(null, promiseInternals));
         resultPromise.then(function Test_testExecute_handlePromise() {
             const { results } = resultGroup;
             const index = results.indexOf(resultPromise);

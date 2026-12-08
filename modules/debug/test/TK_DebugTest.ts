@@ -202,7 +202,7 @@ type TKTestResultGroup = {
             if (promise instanceof Promise) {
                 return createPromisedResult(
                     config, testResult, resultGroup,
-                    scope, <any>promise, testPromiseSuccess
+                    scope, <any>promise
                 );
             }
 
@@ -221,7 +221,6 @@ type TKTestResultGroup = {
         resultGroup: TKTestResultGroup,
         scope: Dictionary,
         promise: TKTestResultPromise,
-        resolver: GenericFunction,
     ) {
         testResult.origin = ToolKid.debug.callstack.readFrames({ position: 7 })[0];
         const promiseInternals = <Dictionary>{
@@ -235,7 +234,7 @@ type TKTestResultGroup = {
         resultPromise.subject = config.subject;
         resultPromise.execution = config.execute;
         promise.then(
-            resolver.bind(null, promiseInternals),
+            testPromiseSuccess.bind(null, <any>promiseInternals),
             testPromiseFailure.bind(null, <any>promiseInternals)
         );
         resultPromise.then(function Test_testExecute_handlePromise() {
