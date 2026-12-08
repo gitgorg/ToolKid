@@ -1,14 +1,14 @@
 (function TK_DebugConsole_test() {
     const Debug = ToolKid.debug;
     const { extractFileName, readFrames } = Debug.callstack;
-    const { assertEquality, test } = Debug.test;
+    const { assert, test } = Debug.test;
 
 
 
     test({
         subject: extractFileName,
         execute: function basicReads() {
-            assertEquality({
+            assert({
                 "path regular": {
                     value: extractFileName("a/b/c.d"),
                     shouldBe: "c.d",
@@ -32,7 +32,7 @@
     test({
         subject: readFrames,
         execute: function basicReads() {
-            assertEquality({
+            assert({
                 "no arguments": {
                     value: readFrames(),
                     shouldBe: ["TK_DebugCallstack.js"],

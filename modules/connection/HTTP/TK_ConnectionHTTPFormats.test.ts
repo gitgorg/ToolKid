@@ -1,11 +1,11 @@
 (function TK_ConnectionHTTPtest() {
     const { readMediaType } = ToolKid.connection.HTTP;
-    const { assertEquality, test } = ToolKid.debug.test;
+    const { assert, test } = ToolKid.debug.test;
 
     test({
         subject: readMediaType,
         execute: function basicMediaType() {
-            assertEquality({
+            assert({
                 "fileName": {
                     value: readMediaType("movie.wav"),
                     shouldBe: "audio/wave"
@@ -19,7 +19,7 @@
     },{
         subject: readMediaType,
         execute: function fail_mediaType() {
-            assertEquality({
+            assert({
                 "unknown": {
                     value: readMediaType("notYetRegistered.wtf"),
                     shouldBe: undefined

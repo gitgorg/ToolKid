@@ -12,7 +12,7 @@ type LibraryFiles_test_file = {
 
 
 (function LibraryFiles_test() {
-    const { assert, assertEquality, test } = ToolKid.debug.test;
+    const { assert, test } = ToolKid.debug.test;
     const {
         loopFiles, readFile, resolvePath, writeFile,
     } = <LibraryFiles_file>require(ToolKid.nodeJS.resolvePath(__dirname, "./LibraryFiles.js"));
@@ -106,7 +106,7 @@ type LibraryFiles_test_file = {
                 path: paths.directoryMixedContents,
                 execute: fileList.push.bind(fileList)
             });
-            assertEquality({
+            assert({
                 "fileList": {
                     value: fileList,
                     shouldBe: [
@@ -124,7 +124,7 @@ type LibraryFiles_test_file = {
                 path: paths.file,
                 execute: fileList.push.bind(fileList)
             });
-            assertEquality({
+            assert({
                 "fileList": {
                     value: fileList,
                     shouldBe: [
@@ -141,7 +141,7 @@ type LibraryFiles_test_file = {
         execute: function basic() {
             const fileResponse = <Dictionary>readFile(paths.file);
 
-            assertEquality({
+            assert({
                 "regular file response": {
                     value: fileResponse,
                     shouldBe: {
@@ -188,7 +188,7 @@ type LibraryFiles_test_file = {
     test({
         subject: resolvePath,
         execute: function basicResolvePath() {
-            assertEquality({
+            assert({
                 "__dirname": {
                     value: resolvePath(__dirname),
                     shouldBe: __dirname
@@ -204,7 +204,7 @@ type LibraryFiles_test_file = {
     test({
         subject: writeFile,
         execute: function basic() {
-            assertEquality({
+            assert({
                 "file not there yet": {
                     value: readFile("./TKTest.txt"),
                     shouldBe: { content: undefined }
@@ -214,7 +214,7 @@ type LibraryFiles_test_file = {
                 path: "./TKTest.txt",
                 content: "working"
             });
-            assertEquality({
+            assert({
                 "file ready": {
                     value: readFile({ path: "./TKTest.txt" }),
                     shouldBe: {

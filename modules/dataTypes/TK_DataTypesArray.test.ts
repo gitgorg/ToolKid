@@ -1,5 +1,5 @@
 (function TK_DataTypesArray_test() {
-    const { test, assertEquality } = ToolKid.debug.test;
+    const { test, assert } = ToolKid.debug.test;
     const { iterateNonBlocking } = ToolKid.dataTypes.array;
     const { createPromise } = ToolKid.dataTypes.promise;
 
@@ -19,7 +19,7 @@
                 parser: register.bind(null, inputStack),
                 batchSize: 1,
                 callback: function (lastIndex) {
-                    assertEquality({
+                    assert({
                         "lastIndex": {
                             value: lastIndex, shouldBe: 3,
                             catchFailure: promise.reject,
@@ -54,7 +54,7 @@
                 parser: register.bind(null, inputStack),
                 batchSize: 3,
                 callback: function (lastIndex) {
-                    assertEquality({
+                    assert({
                         "lastIndex": {
                             value: lastIndex, shouldBe: 3,
                             catchFailure: promise.reject,
@@ -95,7 +95,7 @@
                 batchSize: 3,
                 callback: function (lastIndex) {
                     // happening before the break
-                    assertEquality({
+                    assert({
                         "lastIndex": {
                             value: lastIndex, shouldBe: 1,
                             catchFailure: promise.reject,
@@ -110,7 +110,7 @@
                     });
                     setTimeout(function () {
                         // happening after break
-                        assertEquality({
+                        assert({
                             "lastIndex later": {
                                 value: lastIndex, shouldBe: 1,
                                 catchFailure: promise.reject,

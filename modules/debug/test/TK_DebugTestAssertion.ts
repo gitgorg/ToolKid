@@ -34,13 +34,6 @@ interface TK_DebugTest_file {
         | TK_AssertConfig //only allowed for CONFIG property,
         | undefined
     }): void,
-
-    assertEquality(inputs: {
-        [name: string]: {
-            value: any,
-            shouldBe: any,
-        } & TK_AssertConfig
-    }): void
 }
 
 type TK_AssertConfig = {
@@ -171,20 +164,6 @@ type TK_AssertConfig = {
                 ...baseConfig,
                 ...nameAndConfig[1]
             });
-        }
-    };
-
-    publicExports.assertEquality = function TK_Debug_assertEquality(inputs) {
-        const errors = <(string | EqualityDifference)[]>[];
-        const entries = Object.entries(inputs);
-        const { length } = entries;
-        let entry;
-        for (let i = 0; i < length; i += 1) {
-            entry = entries[i];
-            assertOne([], errors, entry[0], entry[1]);
-        }
-        if (errors.length !== 0) {
-            throw errors;
         }
     };
 

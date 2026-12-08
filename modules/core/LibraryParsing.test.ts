@@ -3,7 +3,7 @@
         createTextParser, createTextReplacer, getLayerDefinition, readLayerContent
     } = <LibraryParsing_file>require(ToolKid.nodeJS.resolvePath(__dirname, "./LibraryParsing.js"));
 
-    const { assert, assertEquality, shouldPass, test } = ToolKid.debug.test;
+    const { assert, shouldPass, test } = ToolKid.debug.test;
     const shouldPassObject = shouldPass(ToolKid.dataTypes.checks.isObject)
 
 
@@ -68,7 +68,7 @@
                 ]),
             });
             parser(file);
-            assertEquality({
+            assert({
                 "js": {
                     value: inputList,
                     toleranceDepth: 3,
@@ -155,7 +155,7 @@
                 ]),
             });
             parser("require(a);");
-            assertEquality({
+            assert({
                 "simple": {
                     value: registered,
                     toleranceDepth: 3,
@@ -164,7 +164,7 @@
             });
             registered.length = 0;
             parser("require((b));");
-            assertEquality({
+            assert({
                 "bracketed": {
                     value: registered,
                     toleranceDepth: 3,
@@ -176,7 +176,7 @@
             });
             registered.length = 0;
             parser("require(('b'));");
-            assertEquality({
+            assert({
                 "bracketed string": {
                     value: registered,
                     toleranceDepth: 3,
@@ -188,7 +188,7 @@
             });
             registered.length = 0;
             parser("a(b(c));");
-            assertEquality({
+            assert({
                 "call in call": {
                     value: registered,
                     toleranceDepth: 3,
@@ -227,7 +227,7 @@
             });
             inputList.length = 0;
             parser('//comment\na = /b/');
-            assertEquality({
+            assert({
                 "simple overlap": {
                     value: inputList,
                     toleranceDepth: 3,
@@ -239,7 +239,7 @@
             });
             inputList.length = 0;
             parser('//comment\na = /b\\/c/');
-            assertEquality({
+            assert({
                 "simple overlap escaped": {
                     value: inputList,
                     toleranceDepth: 3,
@@ -266,7 +266,7 @@
             });
             inputList.length = 0;
             parser('<a DATA-MVC="b" DATA-CDW="c">content</a>');
-            assertEquality({
+            assert({
                 "inputList": {
                     value: inputList,
                     toleranceDepth: 3,
@@ -292,7 +292,7 @@
             });
 
             parser("a(b[c)];");
-            assertEquality({
+            assert({
                 "broken bracket": {
                     value: inputList,
                     toleranceDepth: 3,
@@ -321,7 +321,7 @@
             });
 
             parser("{a:(require(b)[c])}");
-            assertEquality({
+            assert({
                 "broken bracket": {
                     value: inputList,
                     toleranceDepth: 3,
@@ -346,7 +346,7 @@
                 ])
             });
             parser("{a:(require(b)[c])}");
-            assertEquality({
+            assert({
                 "broken bracket": {
                     value: inputList,
                     toleranceDepth: 3,
@@ -372,7 +372,7 @@
                 ])
             });
             parser("{a:(require(b)[c])}");
-            assertEquality({
+            assert({
                 "broken bracket": {
                     value: inputList,
                     toleranceDepth: 3,
@@ -427,7 +427,7 @@
                 },
             });
             let result = parser(file);
-            assertEquality({
+            assert({
                 "result": {
                     value: result,
                     shouldBe: ['\
@@ -449,7 +449,7 @@
         subject: getLayerDefinition,
         execute: function checkLayerDefinition() {
             const definition = getLayerDefinition();
-            assertEquality({
+            assert({
                 "definition": {
                     value: definition,
                     allowAdditions: true,
@@ -477,7 +477,7 @@
                 ]),
             });
             parser("a(b[c)d]e)f");
-            assertEquality({
+            assert({
                 "contents": { value: contents, shouldBe: ["c)d", "b[c)d]e"] }
             });
         }

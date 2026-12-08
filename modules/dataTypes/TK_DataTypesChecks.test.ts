@@ -1,5 +1,5 @@
 (function TK_DataTypesChecks_test() {
-    const { assert, test, assertEquality } = ToolKid.debug.test;
+    const { assert, test } = ToolKid.debug.test;
     const { createTypeHandler, getDataType, isArray, isBoolean, isError, isFunction, isInteger, isMap, isNumber, isObject, isPromise, isString, handleDataType } = ToolKid.dataTypes.checks;
 
 
@@ -23,7 +23,7 @@
     test({
         subject: getDataType,
         execute: function allThemTypes() {
-            assertEquality({
+            assert({
                 "array": {
                     value: getDataType([true, "b", 3]), shouldBe: "array"
                 },
@@ -74,7 +74,7 @@
             const typeHandlers = <DataTypeParsers>{
                 boolean: (value: any) => !value
             };
-            assertEquality({
+            assert({
                 "known type": {
                     value: handleDataType(
                         true, typeHandlers, [true]
@@ -87,7 +87,7 @@
                 },
             });
             typeHandlers.any = function (value: any) { return value; };
-            assertEquality({
+            assert({
                 "fallback type": {
                     value: handleDataType(
                         10, typeHandlers, [10]
@@ -108,7 +108,7 @@
     test({
         subject: isArray,
         execute: function arrayTests() {
-            assertEquality({
+            assert({
                 "numbers": {
                     value: isArray([1, 2, 3]), shouldBe: true
                 }, "mixed": {
@@ -121,7 +121,7 @@
     }, {
         subject: isArray,
         execute: function fail_arrayTests() {
-            assertEquality({
+            assert({
                 "empty Array": {
                     value: isArray([]), shouldBe: false
                 }
@@ -132,7 +132,7 @@
     test({
         subject: isBoolean,
         execute: function booleanTests() {
-            assertEquality({
+            assert({
                 "true": {
                     value: isBoolean(true), shouldBe: true
                 }, "false": {
@@ -143,7 +143,7 @@
     }, {
         subject: isBoolean,
         execute: function fail_booleanTests() {
-            assertEquality({
+            assert({
                 "string": {
                     value: isBoolean("true"), shouldBe: false
                 }
@@ -154,7 +154,7 @@
     test({
         subject: isError,
         execute: function errorTests() {
-            assertEquality({
+            assert({
                 "constructed error": {
                     value: isError(new Error("test")), shouldBe: true
                 }
@@ -163,7 +163,7 @@
     }, {
         subject: isError,
         execute: function fail_errorTests() {
-            assertEquality({
+            assert({
                 "error constructor": {
                     value: isError(Error), shouldBe: false
                 }
@@ -174,7 +174,7 @@
     test({
         subject: isFunction,
         execute: function functionTests() {
-            assertEquality({
+            assert({
                 "regular": {
                     value: isFunction(function () { }), shouldBe: true
                 }, "fat arrow": {
@@ -187,7 +187,7 @@
     }, {
         subject: isFunction,
         execute: function fail_functionTests() {
-            assertEquality({
+            assert({
                 "string": {
                     value: isFunction("function(){return true;}"), shouldBe: false
                 }
@@ -198,7 +198,7 @@
     test({
         subject: isInteger,
         execute: function integerTests() {
-            assertEquality({
+            assert({
                 "10": {
                     value: isInteger(10), shouldBe: true
                 }, "0": {
@@ -215,7 +215,7 @@
     }, {
         subject: isInteger,
         execute: function fail_integerTests() {
-            assertEquality({
+            assert({
                 "float": {
                     value: isInteger(0.3), shouldBe: false
                 },
@@ -232,7 +232,7 @@
     test({
         subject: isMap,
         execute: function mapTests() {
-            assertEquality({
+            assert({
                 "mixed": {
                     value: isMap(new Map(<any>[["text", "string"], [true, false]])), shouldBe: true
                 }
@@ -241,7 +241,7 @@
     }, {
         subject: isMap,
         execute: function fail_mapTests() {
-            assertEquality({
+            assert({
                 "empty": {
                     value: isMap(new Map()), shouldBe: false
                 }
@@ -252,7 +252,7 @@
     test({
         subject: isNumber,
         execute: function numberTests() {
-            assertEquality({
+            assert({
                 "10": {
                     value: isNumber(10), shouldBe: true
                 }, "0": {
@@ -270,7 +270,7 @@
     }, {
         subject: isNumber,
         execute: function fail_numberTests() {
-            assertEquality({
+            assert({
                 "NaN": {
                     value: isNumber(NaN), shouldBe: false
                 }
@@ -281,7 +281,7 @@
     test({
         subject: isObject,
         execute: function objectTests() {
-            assertEquality({
+            assert({
                 "empty": {
                     value: isObject({}), shouldBe: true
                 }, "simple": {
@@ -292,7 +292,7 @@
     }, {
         subject: isObject,
         execute: function fail_objectTests() {
-            assertEquality({
+            assert({
                 "NaN": {
                     value: isObject(null), shouldBe: false
                 },
@@ -309,7 +309,7 @@
     test({
         subject: isPromise,
         execute: function promiseTests() {
-            assertEquality({
+            assert({
                 "resolved": {
                     value: isPromise(Promise.resolve()), shouldBe: true
                 }, "rejected": {
@@ -322,7 +322,7 @@
     }, {
         subject: isPromise,
         execute: async function fail_promiseTests() {
-            assertEquality({
+            assert({
                 "awaited promise": {
                     value: isPromise(await Promise.resolve()), shouldBe: false
                 }
@@ -333,7 +333,7 @@
     test({
         subject: isString,
         execute: function stringTests() {
-            assertEquality({
+            assert({
                 "string": {
                     value: isString("false"), shouldBe: true
                 }, "white space": {
@@ -344,7 +344,7 @@
     }, {
         subject: isString,
         execute: function fail_stringTests() {
-            assertEquality({
+            assert({
                 "empty": {
                     value: isString(""), shouldBe: false
                 }

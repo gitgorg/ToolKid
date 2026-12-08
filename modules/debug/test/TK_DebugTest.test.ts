@@ -6,7 +6,7 @@
 
 
 
-    const { test, assertEquality, getResultGroup, setFailureHandler, shouldPass, switchResultGroup } = ToolKid.debug.test;
+    const { test, assert, getResultGroup, setFailureHandler, shouldPass, switchResultGroup } = ToolKid.debug.test;
 
     const shouldBeInteger = shouldPass(function isNumber(value) {
         return Number.isInteger(value);
@@ -61,7 +61,7 @@
     })[0];
     promiseSuccess.resolve();
     promisedResult.then(function (result) {
-        assertEquality({
+        assert({
             "promise success result.name": {
                 value: result.name,
                 shouldBe: "returnGoodPromise"
@@ -73,7 +73,7 @@
     test({
         subject: getResultGroup,
         execute: function resultGroupSwitch() {
-            assertEquality({
+            assert({
                 "type of resultGroup.name": {
                     value: typeof currentResultGroup.name,
                     shouldBe: "string"
@@ -97,7 +97,7 @@
     test({
         subject: getResultGroup,
         execute: function resultGroupSwitch() {
-            assertEquality({
+            assert({
                 "empty resultGroup": {
                     value: getResultGroup(),
                     shouldBe: {
@@ -151,7 +151,7 @@
     test({
         subject: switchResultGroup,
         execute: function resultGroupSwitchBack() {
-            assertEquality({
+            assert({
                 "resultGroup": {
                     value: getResultGroup(),
                     shouldBe: currentResultGroup
@@ -164,7 +164,7 @@
         subject: setFailureHandler,
         execute: async function compareFailures() {
             await promisedResult.catch();
-            assertEquality({
+            assert({
                 "failed results": {
                     value: failedResults,
                     shouldBe: [{
@@ -209,7 +209,7 @@
         subject: test,
         execute: function handleFailedPromise() {
             promisedResult.then(function (result) {
-                assertEquality({
+                assert({
                     "testResult": {
                         value: result,
                         shouldBe: {

@@ -1,5 +1,5 @@
 (function TK_DataTypesPromise_test() {
-    const { assertEquality, assertFailure, shouldPass, test } = ToolKid.debug.test;
+    const { assert, assertFailure, shouldPass, test } = ToolKid.debug.test;
     const { combinePromises, createPromise } = ToolKid.dataTypes.promise;
 
 
@@ -22,7 +22,7 @@
             let result = createPromise();
             result.resolve(100);
             let value = await result.promise;
-            assertEquality({
+            assert({
                 "result": {
                     value: result,
                     shouldBe: {
@@ -53,7 +53,7 @@
     test({
         subject: combinePromises,
         execute: async function bothPositive() {
-            assertEquality({
+            assert({
                 "both positive": {
                     value: await combinePromises(
                         Promise.resolve("a"), Promise.resolve("b")
@@ -65,7 +65,7 @@
                 Promise.resolve("c")
             );
             delayed.delayBy(Promise.resolve("d"));
-            assertEquality({
+            assert({
                 "delayed value": {
                     value: await delayed,
                     shouldBe: ["c", "d"]

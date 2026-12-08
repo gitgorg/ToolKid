@@ -2454,19 +2454,6 @@ fileCollection.set("TK_DebugTestAssertFailure.js", module.exports);
             });
         }
     };
-    publicExports.assertEquality = function TK_Debug_assertEquality(inputs) {
-        const errors = [];
-        const entries = Object.entries(inputs);
-        const { length } = entries;
-        let entry;
-        for (let i = 0; i < length; i += 1) {
-            entry = entries[i];
-            assertOne([], errors, entry[0], entry[1]);
-        }
-        if (errors.length !== 0) {
-            throw errors;
-        }
-    };
     const assertOne = function TK_Debug_assertOne(promises, errors, label, config) {
         if (config.shouldBe !== Error) {
             if (!(config.value instanceof Promise)) {

@@ -1,5 +1,5 @@
 (function TK_DataTypesList_test() {
-    const { test, assertEquality } = ToolKid.debug.test;
+    const { test, assert } = ToolKid.debug.test;
     const { shorten } = ToolKid.dataTypes.list;
 
 
@@ -16,7 +16,7 @@
                 return "[" + input.length + "]";
             };
 
-            assertEquality({
+            assert({
                 "string with string omission signal": {
                     value: shorten({
                         list: alphabet,

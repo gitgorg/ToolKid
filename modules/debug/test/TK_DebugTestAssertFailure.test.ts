@@ -1,6 +1,6 @@
 (function TK_DebugTest_test() {
     const Debug = ToolKid.debug;
-    const { assertFailure, assertEquality, test } = Debug.test;
+    const { assertFailure, assert, test } = Debug.test;
 
 
 
@@ -70,7 +70,7 @@
             })).then(function () {
                 throw "din't fail";
             }).catch(function (reason) {
-                assertEquality({
+                assert({
                     "error from wrong reason": {
                         value: reason,
                         shouldBe: [
@@ -106,7 +106,7 @@
                     return Promise.resolve();
                 }
             })).catch(function (reason) {
-                assertEquality({
+                assert({
                     "error from not failing": {
                         value: reason,
                         shouldBe: ["~ successfull promise ~ promise did not reject as expected"]

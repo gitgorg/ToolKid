@@ -15,7 +15,7 @@
             return request({
                 URL: requestAdresses.GETBasic,
                 callback: function handleResponse (response) {
-                    assertEquality({
+                    assert({
                         "response": {
                             value: response,
                             shouldBe: { number: 100, boolean: true }
@@ -27,7 +27,7 @@
     },*/ /*{
         subject: request,
         execute: async function GETBasic_asyncAwait() {
-            assertEquality({
+            assert({
                 "response": {
                     value: await request({
                         URL: requestAdresses.GETBasic

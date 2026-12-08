@@ -1,6 +1,6 @@
 (function TK_DebugTestSummary_test() {
     const Debug = ToolKid.debug.test;
-    const { assertEquality, getSummary, shouldPass, switchResultGroup, test } = Debug;
+    const { assert, getSummary, shouldPass, switchResultGroup, test } = Debug;
 
 
 
@@ -21,7 +21,7 @@
     test({
         subject: getSummary,
         execute: function validCurrentSummary() {
-            assertEquality({
+            assert({
                 "initial summary": {
                     value: getSummary(),
                     shouldBe: {
@@ -59,14 +59,14 @@
     test({
         subject: switchResultGroup,
         execute: function summarySwitching() {
-            assertEquality({
+            assert({
                 "original summary din't change after switching": {
                     value: getSummary(),
                     shouldBe: currentSummary,
                     toleranceDepth: 4
                 }
             });
-            assertEquality({
+            assert({
                     "switched summary": {
                     value: separateSummary,
                     shouldBe: {
@@ -92,7 +92,7 @@
                 name: "dummySuspectWithMedhots",
                 method: function dummySuspectMethod() { }
             };
-            assertEquality({
+            assert({
                 ".missingSuspects": {
                     value: getSummary({
                         suspects: [dummySuspect, dummySuspectWithMethods]

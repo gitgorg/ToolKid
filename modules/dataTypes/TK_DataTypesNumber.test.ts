@@ -1,5 +1,5 @@
 (function TK_DataTypesNumber_test() {
-    const { test, assertEquality } = ToolKid.debug.test;
+    const { test, assert } = ToolKid.debug.test;
     const { addUnderscores } = ToolKid.dataTypes.number;
 
 
@@ -7,7 +7,7 @@
     test({
         subject: addUnderscores,
         execute: function unchangedIntegers() {
-            assertEquality({
+            assert({
                 "0": {
                     value: addUnderscores(0),
                     shouldBe: "0"
@@ -29,7 +29,7 @@
     }, {
         subject: addUnderscores,
         execute: function changedIntegers() {
-            assertEquality({
+            assert({
                 "1000": {
                     value: addUnderscores(1000),
                     shouldBe: "1_000"
@@ -55,7 +55,7 @@
     }, {
         subject: addUnderscores,
         execute: function strings() {
-            assertEquality({
+            assert({
                 "string 1000": {
                     value: addUnderscores("1000"),
                     shouldBe: "1_000"
@@ -65,7 +65,7 @@
     }, {
         subject: addUnderscores,
         execute: function nonNumbers() {
-            assertEquality({
+            assert({
                 "no argument": {
                     value: (<any>addUnderscores)(),
                     shouldBe: ""
