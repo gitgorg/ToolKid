@@ -42,11 +42,12 @@
 
             result = createPromise();
             result.reject(false);
-            value = await assertFailure({
-                name: "promise was rejected",
-                execute: result.promise,
-                shouldThrow: false
-            });
+            value = await assert(
+                "promise was rejected",
+                result.promise,
+                Error,
+                { shouldThrow: false }
+            );
         }
     });
 

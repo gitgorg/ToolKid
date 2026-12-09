@@ -5,17 +5,26 @@ interface TK_DebugTest_file {
     assert(
         label: string,
         value: Promise<any>,
-        shouldBe: any
+        shouldBe: typeof Error,
+        config?: TK_AssertConfig,
+    ): Promise<void>,
+    assert(
+        label: string,
+        value: Promise<any>,
+        shouldBe: any,
+        config?: TK_AssertConfig,
     ): Promise<void>,
     assert(
         label: string,
         value: GenericFunction,
-        shouldBe: typeof Error
+        shouldBe: typeof Error,
+        config?: TK_AssertConfig,
     ): void,
     assert(
         label: string,
         value: any,
-        shouldBe: any
+        shouldBe: any,
+        config?: TK_AssertConfig,
     ): void,
     assert(inputs: {
         [label: string]: [value: any, shouldBe: any] | ({
@@ -33,7 +42,7 @@ interface TK_DebugTest_file {
         } & TK_AssertConfig)
         | TK_AssertConfig //only allowed for CONFIG property,
         | undefined
-    }): void,
+    }): void | Promise<void>,
 }
 
 type TK_AssertConfig = {
@@ -45,6 +54,7 @@ type TK_AssertConfig = {
         ]): void
     },
     logValue?: true,
+    shouldThrow?: any,
     toleranceDepth?: number,
     toleranceDepthExceedFails?: false,
 }
@@ -79,8 +89,14 @@ type TK_AssertConfig = {
     ): any {
         const promises = [] as Dictionary[];
         const errors = [] as (string | EqualityDifference)[];
-        if (arguments.length === 3) {
-            assertOne(promises, errors, inputs[0], { value: inputs[1], shouldBe: inputs[2] });
+        if (arguments.length > 2) {
+            assertOne(
+                promises, errors, inputs[0],
+                Object.assign({}, inputs[3], {
+                    value: inputs[1],
+                    shouldBe: inputs[2]
+                })
+            );
             if (errors.length !== 0) {
                 throw errors;
             } else if (promises.length !== 0) {
@@ -171,7 +187,10 @@ type TK_AssertConfig = {
         promises: Dictionary[],
         errors: (string | EqualityDifference)[],
         label: string,
-        config: { value: any, shouldBe: any } & TK_AssertConfig
+        config: {
+            value: any,
+            shouldBe: any,
+        } & TK_AssertConfig
     ) {
         if (config.shouldBe !== Error) {
             if (!(config.value instanceof Promise)) {
@@ -206,8 +225,11 @@ type TK_AssertConfig = {
         let returned;
         try {
             returned = value();
-        } catch (error) {
-            return; // crash happened - all good
+        } catch (error: any) {
+            if (config.shouldThrow !== undefined && error !== config.shouldThrow) {
+                errors.push("~ " + label + " ~ promise rejected with:", error, " instead of:", config.shouldThrow);
+            }
+            return;
         }
 
         errors.push(...["~ " + label + " ~ value did not fail - it returned:", returned]);
@@ -248,12 +270,18 @@ type TK_AssertConfig = {
     const rejectPromise = function TK_DebugTestAssertion_rejectPromise(
         internals: PromiseInternals,
         label: string,
-        config: { value: Promise<any>, shouldBe: any } & TK_AssertConfig,
+        config: {
+            value: Promise<any>,
+            shouldBe: any,
+            shouldThrow?: any,
+        } & TK_AssertConfig,
         reason: any,
     ) {
         config.value = reason;
         if (config.shouldBe !== Error) {
             internals.errors.push("~ " + label + " ~ promise rejected:", reason);
+        } else if (config.shouldThrow !== undefined && reason !== config.shouldThrow) {
+            internals.errors.push("~ " + label + " ~ promise rejected with:", reason, " instead of:", config.shouldThrow);
         }
         assertFinalize(internals, reason);
     }

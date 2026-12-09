@@ -2526,8 +2526,11 @@ fileCollection.set("TK_DebugTestAssertFailure.js", module.exports);
     publicExports.assert = function TK_DebugTestAssertion_assert(...inputs) {
         const promises = [];
         const errors = [];
-        if (arguments.length === 3) {
-            assertOne(promises, errors, inputs[0], { value: inputs[1], shouldBe: inputs[2] });
+        if (arguments.length > 2) {
+            assertOne(promises, errors, inputs[0], Object.assign({}, inputs[3], {
+                value: inputs[1],
+                shouldBe: inputs[2]
+            }));
             if (errors.length !== 0) {
                 throw errors;
             }
@@ -2634,7 +2637,10 @@ fileCollection.set("TK_DebugTestAssertFailure.js", module.exports);
             returned = value();
         }
         catch (error) {
-            return; // crash happened - all good
+            if (config.shouldThrow !== undefined && error !== config.shouldThrow) {
+                errors.push("~ " + label + " ~ promise rejected with:", error, " instead of:", config.shouldThrow);
+            }
+            return;
         }
         errors.push(...["~ " + label + " ~ value did not fail - it returned:", returned]);
         return;
@@ -2659,6 +2665,9 @@ fileCollection.set("TK_DebugTestAssertFailure.js", module.exports);
         config.value = reason;
         if (config.shouldBe !== Error) {
             internals.errors.push("~ " + label + " ~ promise rejected:", reason);
+        }
+        else if (config.shouldThrow !== undefined && reason !== config.shouldThrow) {
+            internals.errors.push("~ " + label + " ~ promise rejected with:", reason, " instead of:", config.shouldThrow);
         }
         assertFinalize(internals, reason);
     };
